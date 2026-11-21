@@ -50,15 +50,37 @@ function render(r){
 }
 function spaced(c){return c.length>4?c.slice(0,4)+' '+c.slice(4).replace(/(\d{2})(?=\d)/g,'$1 '):c}
 
+function stem(w){return w.length>3?w.replace(/(es|s)$/,''):w}
 function search(w){
-  w=w.toLowerCase().trim();
-  var words=w.split(/\s+/).filter(function(x){return x.length>1}),hits=[];
+  var words=w.toLowerCase().replace(/[^a-z0-9\s-]/g,' ').split(/\s+/).filter(function(x){return x.length>1}).map(stem),hits=[];
   if(!words.length)return hits;
+  var phrase=words.join(' ');
   Object.keys(HSN_HEADINGS).forEach(function(k){
-    var t=(HSN_HEADINGS[k]+' '+HSN_CHAPTERS[k.slice(0,2)]).toLowerCase();
-    if(words.every(function(x){return t.indexOf(x)>=0}))hits.push([k,HSN_HEADINGS[k]]);
+    var kw=(HSN_KEYWORDS[k]||'').toLowerCase(),d=HSN_HEADINGS[k].toLowerCase(),ch=HSN_CHAPTERS[k.slice(0,2)].toLowerCase(),sc=0,all=true;
+    words.forEach(function(x){
+      var inKw=kw.indexOf(x)>=0,inD=d.indexOf(x)>=0,inCh=ch.indexOf(x)>=0;
+      if(inKw)sc+=3;if(inD)sc+=2;if(inCh)sc+=1;
+      if(!inKw&&!inD&&!inCh)all=false;
+    });
+    if(!all)return;
+    if(kw.indexOf(phrase)>=0)sc+=4;
+    hits.push([k,HSN_HEADINGS[k],sc]);
   });
-  return hits.slice(0,12);
+  hits.sort(function(a,b){return b[2]-a[2]||(a[0]<b[0]?-1:1)});
+  return hits.slice(0,8);
+}
+function nameFind(v){
+  var q=String(v||g('hsn-nq').value).trim(),err=g('hsn-nerr'),res=g('hsn-nres');
+  err.textContent='';g('hsn-nq').value=q;
+  if(!q){err.textContent='Enter an item name.';res.innerHTML='';return}
+  if(/^[\d\s.\-]+$/.test(q)){g('hsn-q').value=q;run(q);g('hsn-q').scrollIntoView({behavior:'smooth',block:'center'});res.innerHTML='';return}
+  var hits=search(q);
+  if(!hits.length){
+    res.innerHTML='<div class="hsn-v warn"><h4>No match for "'+esc(q)+'"</h4><p>Try a simpler or more general word (for example "shirt", "phone" or "toy"), or search the item on Google or the GST portal.</p></div><div class="hsn-src" style="margin-top:12px">'+srcHtml([['Google','Search "'+q+'" HSN code','https://www.google.com/search?q='+encodeURIComponent(q+' HSN code India')],sources('')[1]])+'</div>';
+    return;
+  }
+  res.innerHTML='<p class="note" style="margin:12px 0 0">'+hits.length+' possible heading'+(hits.length===1?'':'s')+' for "'+esc(q)+'", best match first. These are 4-digit headings; your exact 6 or 8 digit code depends on the product details, so confirm it on the GST portal.</p><div class="hsn-nl">'+
+    hits.map(function(h){return '<div class="hsn-n"><span class="hsn-nc">'+h[0]+'</span><h4>'+esc(h[1])+'</h4><p>Chapter '+h[0].slice(0,2)+': '+esc(HSN_CHAPTERS[h[0].slice(0,2)])+'</p><div class="hsn-na"><button class="btn o" type="button" data-q="'+h[0]+'">Check &amp; see sources</button><button class="btn o" type="button" data-cp="'+h[0]+'">Copy code</button></div></div>'}).join('')+'</div>';
 }
 
 function recent(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
@@ -77,6 +99,7 @@ function run(v){
   err.textContent='';g('hsn-q').value=q;
   if(!q){err.textContent='Enter an HSN code or a product name.';res.innerHTML='';sc.hidden=true;return}
   if(/[a-z]/i.test(q)){
+    g('hsn-nq').value=q;g('hsn-q').value='';nameFind(q);g('hsn-nq').scrollIntoView({behavior:'smooth',block:'center'});return;
     var hits=search(q);sc.hidden=true;
     if(!hits.length){res.innerHTML='<div class="hsn-v warn"><h4>No match in the built-in list</h4><p>Try a simpler word (for example "shirt", "phone" or "toy"), or search the product on these sources.</p></div>';
       g('hsn-src').innerHTML=srcHtml([['Google','Search "'+q+'" HSN code','https://www.google.com/search?q='+encodeURIComponent(q+' HSN code India')],sources('')[1]]);
@@ -103,10 +126,15 @@ function bulk(){
 }
 
 document.addEventListener('DOMContentLoaded',function(){
+  g('hsn-nf').addEventListener('submit',function(e){e.preventDefault();nameFind()});
   g('hsn-f').addEventListener('submit',function(e){e.preventDefault();run()});
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-q]');
     if(b){g('hsn-q').value=b.getAttribute('data-q');run();return}
+    var nx=e.target.closest&&e.target.closest('.hsn-nx');
+    if(nx){g('hsn-nq').value=nx.getAttribute('data-n');nameFind();return}
+    var ncp=e.target.closest&&e.target.closest('[data-cp]');
+    if(ncp){var cc=ncp.getAttribute('data-cp');try{navigator.clipboard.writeText(cc).then(function(){if(window.snack)snack('Copied',cc)},function(){})}catch(x){}return}
     var cp=e.target.closest&&e.target.closest('#hsn-copy');
     if(cp){var c=cp.getAttribute('data-c');
       try{navigator.clipboard.writeText(c).then(function(){if(window.snack)snack('Copied',c)},function(){})}catch(x){}}

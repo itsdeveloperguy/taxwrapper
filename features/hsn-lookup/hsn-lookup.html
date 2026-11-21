@@ -36,11 +36,23 @@ Tax Wrapper</a>
 <section class="alt hsn"><div class="w">
 <div class="sh"><h2>HSN Code Lookup</h2><p>Check that an HSN code is valid, see what it covers, and open trusted sources to confirm the GST rate.</p></div>
 
+<div class="hsn-c" aria-labelledby="hsn-h0">
+<h3 id="hsn-h0">Find the HSN code for an item</h3>
+<form id="hsn-nf" class="hsn-row" autocomplete="off" novalidate>
+<label class="hsn-grow">Item name
+<input id="hsn-nq" type="search" maxlength="60" placeholder="For example t-shirt, earphones, shampoo" aria-describedby="hsn-nhelp"></label>
+<button class="btn" type="submit">Find HSN</button>
+</form>
+<p class="note" id="hsn-nhelp">Try: <button type="button" class="hsn-nx" data-n="t-shirt">t-shirt</button> <button type="button" class="hsn-nx" data-n="earphones">earphones</button> <button type="button" class="hsn-nx" data-n="face cream">face cream</button> <button type="button" class="hsn-nx" data-n="pressure cooker">pressure cooker</button></p>
+<p class="note lerr" id="hsn-nerr" role="alert"></p>
+<div id="hsn-nres" aria-live="polite"></div>
+</div>
+
 <div class="hsn-c" aria-labelledby="hsn-h1">
-<h3 id="hsn-h1">Enter an HSN code or product name</h3>
+<h3 id="hsn-h1">Check an HSN code</h3>
 <form id="hsn-f" class="hsn-row" autocomplete="off" novalidate>
-<label class="hsn-grow">HSN code (2, 4, 6 or 8 digits) or a word such as "t-shirt"
-<input id="hsn-q" inputmode="search" maxlength="60" placeholder="For example 6109 or earphones" aria-describedby="hsn-help"></label>
+<label class="hsn-grow">HSN code (2, 4, 6 or 8 digits)
+<input id="hsn-q" inputmode="search" maxlength="60" placeholder="For example 6109" aria-describedby="hsn-help"></label>
 <button class="btn" type="submit">Check</button>
 </form>
 <p class="note" id="hsn-help">Spaces, dots and hyphens are ignored. Example codes: <button type="button" class="hsn-ex" data-q="6109">6109</button> <button type="button" class="hsn-ex" data-q="851713">851713</button> <button type="button" class="hsn-ex" data-q="33049910">33049910</button></p>
