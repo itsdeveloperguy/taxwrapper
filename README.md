@@ -18,13 +18,14 @@ assets/                     Shared by every feature. Nothing feature-specific li
   images/ logo.svg
 features/                   One folder per feature. Each holds its own html, css and js.
 scripts/new_feature.py      Creates and registers a new feature folder
+backend/supabase/           Database schema, admin function and SETUP.md (not used by the pages until connected)
 ```
 
 ### Features
 
 | Folder | What it is | Files |
 |---|---|---|
-| `home` | Home page styles and the "Why sellers choose" slider under the hero | home.css, hero-slider.css/.js, faq.css/.js |
+| `home` | Home page styles and the "Why sellers choose" slider under the hero | home.css, hero-slider.css/.js, pricing.css, faq.css/.js, whatsapp.css |
 | `tools` | Tools page with tabs (TDS, Invoice, Calendar, Tax calculator) | tools.html, tools.css, tabs.js |
 | `tds-interest` | TDS interest calculator | tds.js |
 | `tax-calculator` | Income tax calculator, slabs live here | tax-calculator.js |
@@ -68,6 +69,8 @@ scripts/new_feature.py      Creates and registers a new feature folder
 - **Saved parties**: name, category (seller, buyer, other), address, state, pincode, optional GST and bank details (`tw-masters`). Sellers show only in the Seller picker, buyers only in the Buyer picker.
 - **Bulk import**: Tools, Invoice tab, "Bulk import". Download the template, one row per item (same Invoice No becomes one invoice), check the result table, then save.
 - **Home slider**: markup is the `<section class="why">` in `index.html` (3 slides, edit the text there). Auto-advances every 5.5s, pauses on hover/focus, supports dots, swipe and arrow keys, and respects reduced motion.
+- **WhatsApp button**: the `<a class="wa-fab">` near the end of `index.html`. The number is in its `wa.me/917347364522` link (country code first, no + or spaces); the pre-filled message is the `text=` part.
+- **Home pricing**: the `<section class="pr">` in `index.html` (INR). Edit prices and text in the five `<li class="pc">` cards.
 - **Home FAQ**: the `<section class="faq">` in `index.html`. Add a question by copying one `.fq-i` block and giving its button and answer new matching ids. One answer is open at a time.
 - **HSN lookup**: "Find the HSN code for an item" matches item names against everyday words (`HSN_KEYWORDS` in `hsn-data.js`) and shows the heading code with its definition; add words there to improve matches. Also checks digits (2/4/6/8), chapter (01-99 except 77), SAC (99) and a built-in list of common headings (`hsn-data.js`, edit to extend). Browsers cannot read Google or the GST portal from another site, so it opens Google and the GST portal in new tabs. Real 6/8-digit and rate checks need a backend that calls an HSN API.
 - **Image resizer**: runs fully in the browser (canvas); images are never uploaded. Presets (`PRESETS` at the top of `image-resizer.js`): Myntra 1080x1440, Flipkart 1000x1000. ZIP is built by `assets/js/zip.js`.

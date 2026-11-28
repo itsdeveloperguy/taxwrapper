@@ -1,0 +1,27 @@
+/* Home: pricing cards (INR). Scoped under .pr / .pc-* */
+.pr{padding:56px 0 64px;background:var(--bg2);border-top:1px solid var(--line)}
+.pr .sh{text-align:center;margin-bottom:34px}.pr .sh p{margin-left:auto;margin-right:auto;text-align:center}
+.pc-g{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.pc{position:relative;min-width:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 18px 20px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.pc:hover{transform:translateY(-4px);border-color:var(--or);box-shadow:0 18px 40px -24px rgba(0,0,0,.4)}
+.pc.is-hot{border:2px solid var(--or)}
+.pc-b{position:absolute;top:-13px;left:22px;background:var(--or);color:#111;font:800 12px 'DM Sans',sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+.pc h3{font:800 20px/1.25 'Bricolage Grotesque',sans-serif;margin:0 0 4px}
+.pc-d{margin:0 0 18px;font-size:14px;color:var(--mute);min-height:2.7em}
+.pc-mrp{margin:0;font-size:14px;color:var(--mute);min-height:1.5em}
+.pc-mrp s{color:var(--mute)}
+.pc-p{margin:2px 0 0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.pc-p b{font:800 30px/1.1 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+.pc-p span{font-size:14px;color:var(--mute)}
+.pc-pre{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.pc-s{display:inline-block;margin:10px 0 0;font-size:13px;font-weight:700;color:#1a7f37}
+:root[data-theme="dark"] .pc-s{color:#4cc16f}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .pc-s{color:#4cc16f}}
+.pc .btn{margin-top:auto;text-align:center}
+.pc-f{margin-top:20px;display:flex;flex-direction:column;flex:1}
+.pc-f .btn{margin-top:auto}
+.pc-n{text-align:center;color:var(--mute);font-size:13px;margin:22px 0 0}
+@media(max-width:1060px){.pc-g{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.pc-g{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.pr{padding:40px 0 48px}.pc-g{grid-template-columns:1fr}.pc-d{min-height:0}}
+@media(prefers-reduced-motion:reduce){.pc{transition:none}}

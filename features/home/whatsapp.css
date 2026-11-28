@@ -1,0 +1,13 @@
+/* Home: floating WhatsApp chat button. Scoped under .wa-fab */
+.wa-fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:10px;flex-direction:row-reverse;text-decoration:none}
+.wa-b{position:relative;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 10px 26px -8px rgba(0,0,0,.45);transition:transform .25s,box-shadow .25s}
+.wa-b svg{width:30px;height:30px}
+.wa-b::before{content:'';position:absolute;inset:0;border-radius:50%;background:#25d366;opacity:.5;animation:waP 2.4s ease-out infinite;z-index:-1}
+.wa-fab:hover .wa-b,.wa-fab:focus-visible .wa-b{transform:scale(1.08);box-shadow:0 14px 30px -8px rgba(0,0,0,.55)}
+.wa-fab:focus-visible{outline:3px solid var(--or);outline-offset:4px;border-radius:99px}
+.wa-t{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font:700 14px 'DM Sans',sans-serif;box-shadow:0 8px 20px -10px rgba(0,0,0,.4);opacity:0;transform:translateX(8px);pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+.wa-fab:hover .wa-t,.wa-fab:focus-visible .wa-t{opacity:1;transform:none}
+@keyframes waP{to{transform:scale(1.6);opacity:0}}
+@media(max-width:520px){.wa-b{width:52px;height:52px}.wa-b svg{width:27px;height:27px}.wa-t{display:none}}
+@media(prefers-reduced-motion:reduce){.wa-b::before{animation:none;display:none}.wa-b,.wa-t{transition:none}}
+@media print{.wa-fab{display:none}}
