@@ -25,7 +25,7 @@ backend/supabase/           Database schema, admin function and SETUP.md (not us
 
 | Folder | What it is | Files |
 |---|---|---|
-| `home` | Home page styles and the "Why sellers choose" slider under the hero | home.css, hero-slider.css/.js, pricing.css, faq.css/.js, whatsapp.css |
+| `home` | Home page styles and the "Why sellers choose" slider under the hero | home.css, hero-slider.css/.js, pricing.css, faq.css/.js, whatsapp.css, lead-popup.css/.js |
 | `tools` | Tools page with tabs (TDS, Invoice, Calendar, Tax calculator) | tools.html, tools.css, tabs.js |
 | `tds-interest` | TDS interest calculator | tds.js |
 | `tax-calculator` | Income tax calculator, slabs live here | tax-calculator.js |
@@ -69,6 +69,7 @@ backend/supabase/           Database schema, admin function and SETUP.md (not us
 - **Saved parties**: name, category (seller, buyer, other), address, state, pincode, optional GST and bank details (`tw-masters`). Sellers show only in the Seller picker, buyers only in the Buyer picker.
 - **Bulk import**: Tools, Invoice tab, "Bulk import". Download the template, one row per item (same Invoice No becomes one invoice), check the result table, then save.
 - **Home slider**: markup is the `<section class="why">` in `index.html` (3 slides, edit the text there). Auto-advances every 5.5s, pauses on hover/focus, supports dots, swipe and arrow keys, and respects reduced motion.
+- **Expert popup**: `features/home/lead-popup.js` opens 5 seconds after the home page loads, once per visit, and not again for 30 days after a request. Change `DELAY`, `HIDE_DAYS` and the `TOPICS` list at the top. With no server yet, the request opens WhatsApp with the details typed in and the visitor presses Send. Once the backend is connected it can save the request instead.
 - **WhatsApp button**: the `<a class="wa-fab">` near the end of `index.html`. The number is in its `wa.me/917347364522` link (country code first, no + or spaces); the pre-filled message is the `text=` part.
 - **Home pricing**: the `<section class="pr">` in `index.html` (INR). Edit prices and text in the five `<li class="pc">` cards.
 - **Home FAQ**: the `<section class="faq">` in `index.html`. Add a question by copying one `.fq-i` block and giving its button and answer new matching ids. One answer is open at a time.
